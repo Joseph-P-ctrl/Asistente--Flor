@@ -1,0 +1,18 @@
+{
+  "name": "flor-de-maria-ai",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/desktop",
+    "packages/shared",
+    "packages/plugins"
+  ],
+  "scripts": {
+    "bootstrap": "npm run bootstrap:desktop && npm run bootstrap:backend",
+    "bootstrap:desktop": "npm --prefix apps/desktop install",
+    "bootstrap:backend": "python -m pip install -r apps/backend/requirements.txt",
+    "dev": "npm --prefix apps/desktop run dev",
+    "lint": "npm --prefix apps/desktop run lint",
+    "test": "npm --prefix apps/desktop run test"
+  }
+}

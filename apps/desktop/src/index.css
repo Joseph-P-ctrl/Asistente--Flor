@@ -1,0 +1,253 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Poppins", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  --flor-bg-1: #f4ece6;
+  --flor-bg-2: #d9e8ee;
+  --flor-bg-3: #f7f2e6;
+  --flor-card: rgba(255, 255, 255, 0.67);
+  --flor-border: rgba(255, 255, 255, 0.52);
+  --flor-eye: #7af0ff;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.flor-shell {
+  background:
+    radial-gradient(60% 70% at 15% 10%, rgba(255, 212, 179, 0.58), transparent 70%),
+    radial-gradient(45% 55% at 90% 80%, rgba(137, 190, 211, 0.42), transparent 72%),
+    linear-gradient(130deg, var(--flor-bg-1), var(--flor-bg-2) 45%, var(--flor-bg-3));
+}
+
+.flor-card {
+  position: relative;
+  border: 1px solid var(--flor-border);
+  background: var(--flor-card);
+  box-shadow: 0 22px 46px rgba(8, 35, 62, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.flor-hero {
+  min-height: 530px;
+}
+
+.flor-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 0.5rem 0.85rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #274154;
+}
+
+.flor-led {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: #b8c2cc;
+}
+
+.flor-led.is-on {
+  background: #1fb671;
+  box-shadow: 0 0 0 0 rgba(31, 182, 113, 0.55);
+  animation: florPulse 1.8s infinite;
+}
+
+.flor-bot-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 290px;
+}
+
+.flor-wave-shadow {
+  position: absolute;
+  bottom: 20px;
+  width: 180px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(23, 51, 73, 0.18);
+  filter: blur(6px);
+  animation: florShadow 3s ease-in-out infinite;
+}
+
+.flor-bot-glow {
+  background: radial-gradient(circle, #7af0ff 0%, #1fb6ff 60%, transparent 100%) !important;
+  opacity: 0.55;
+  filter: blur(12px) brightness(1.2);
+  animation: florGlowPulse 1.2s cubic-bezier(.4,0,.2,1) infinite alternate;
+}
+
+.flor-bot.listening .flor-eye,
+.flor-eye.listening {
+  fill: #1fb6ff !important;
+  filter: drop-shadow(0 0 16px #1fb6ffcc);
+  animation: florBlink 1.2s cubic-bezier(.4,0,.2,1) infinite alternate;
+}
+.flor-bot.processing .flor-eye,
+.flor-eye.processing {
+  fill: #fbbf24 !important;
+  filter: drop-shadow(0 0 16px #fbbf24cc);
+  animation: florBlink 0.7s cubic-bezier(.4,0,.2,1) infinite alternate;
+}
+.flor-bot.executed .flor-eye,
+.flor-eye.executed {
+  fill: #22c55e !important;
+  filter: drop-shadow(0 0 18px #22c55ecc);
+  animation: florBlink 0.5s cubic-bezier(.4,0,.2,1) infinite alternate;
+}
+
+@keyframes florGlowPulse {
+  0% { opacity: 0.45; filter: blur(10px) brightness(1.1); }
+  100% { opacity: 0.85; filter: blur(18px) brightness(1.3); }
+}
+// ...existing code...
+.flor-bot {
+  transform-origin: center;
+  animation: florFloat 3s ease-in-out infinite;
+}
+
+.flor-eye {
+  fill: var(--flor-eye);
+  filter: drop-shadow(0 0 6px rgba(122, 240, 255, 0.6));
+  animation: florBlink 5s ease-in-out infinite;
+}
+
+.flor-wave-arm {
+  transform-origin: 176px 49px;
+  animation: florWave 1.8s ease-in-out infinite;
+}
+
+.flor-greet-bubble {
+  position: absolute;
+  top: 18px;
+  right: clamp(0.5rem, 4vw, 2.4rem);
+  max-width: 240px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 0.6rem 0.75rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #21435e;
+  box-shadow: 0 12px 26px rgba(15, 45, 68, 0.2);
+  animation: florBubble 2.8s ease-in-out infinite;
+}
+
+.flor-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.flor-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(46, 78, 103, 0.34);
+}
+
+@keyframes florFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(1deg);
+  }
+}
+
+@keyframes florShadow {
+  0%,
+  100% {
+    transform: scaleX(0.95);
+    opacity: 0.28;
+  }
+  50% {
+    transform: scaleX(0.78);
+    opacity: 0.16;
+  }
+}
+
+@keyframes florWave {
+  0%,
+  100% {
+    transform: rotate(3deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes florBlink {
+  0%,
+  45%,
+  55%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.16);
+  }
+}
+
+@keyframes florBubble {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes florPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(31, 182, 113, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(31, 182, 113, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(31, 182, 113, 0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .flor-hero {
+    min-height: 430px;
+  }
+
+  .flor-greet-bubble {
+    top: 6px;
+    right: 12px;
+    max-width: 210px;
+  }
+}
+
+@media (max-width: 640px) {
+  .flor-shell {
+    padding: 0.75rem;
+  }
+
+  .flor-bot-wrap {
+    min-height: 235px;
+  }
+
+  .flor-bot svg {
+    width: 170px;
+    height: 170px;
+  }
+
+  .flor-greet-bubble {
+    font-size: 0.68rem;
+    max-width: 170px;
+  }
+}
